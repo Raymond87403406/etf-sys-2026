@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>投资 / 交易体系（v3.1 纯 ETF 实盘工作台版）</title>
+<title>投资交易体系V3.1</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
@@ -77,7 +77,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .info{background:var(--blue-l);border-left:4px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
 .src{font-size:12px;color:var(--mut);margin:6px 0 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.mkt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.row-grp td{background:#f0f6fc;font-weight:600;color:var(--blue);font-size:12.5px;padding:6px 10px}
+.row-tot td{background:#fafbfd;font-weight:600}
 .mkt-box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fafbfd}
 .mkt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;font-size:13.5px}
 .mkt-box .field{margin-bottom:8px}
@@ -143,42 +145,42 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 
 <div class="topbar">
   <div class="topbar-in">
-    <div class="brand">投资 / 交易体系 <span class="badge">v3.1 纯 ETF 实盘版</span></div>
+    <div class="brand">投资交易体系 <span class="badge">V3.1</span></div>
     <div class="nav-wrap">
       <nav class="nav">
         <a href="#sec-rules" class="doc-only">规则 R1–R8</a>
-        <a href="#sec-acct">双账户与资金</a>
-        <a href="#sec-timing">择时与定投</a>
-        <a href="#sec-calc">条件单试算</a>
-        <a href="#sec-exec">清单与复盘</a>
+        <a href="#sec-acct">双账户</a>
+        <a href="#sec-timing">择时定投</a>
+        <a href="#sec-calc">条件单</a>
+        <a href="#sec-exec">清单复盘</a>
       </nav>
       <div class="io-bar">
-        <button type="button" id="btnToggleMode" class="io-btn" title="折叠静态规则文档，仅保留高频实盘试算器">极简工作台</button>
-        <button type="button" id="btnExportJson" class="io-btn primary" title="导出全站多标的档案与清单快照">导出快照</button>
-        <button type="button" id="btnImportJson" class="io-btn" title="导入先前保存的 JSON 快照">导入快照</button>
-        <button type="button" id="btnResetAll" class="io-btn" title="清空本地缓存并恢复默认示例">恢复默认</button>
+        <button type="button" id="btnToggleMode" class="io-btn" title="折叠规则说明，仅保留试算器">极简模式</button>
+        <button type="button" id="btnExportJson" class="io-btn primary" title="导出全部数据快照">导出</button>
+        <button type="button" id="btnImportJson" class="io-btn" title="导入 JSON 快照">导入</button>
+        <button type="button" id="btnResetAll" class="io-btn" title="恢复默认示例">恢复默认</button>
       </div>
     </div>
   </div>
 </div>
 
 <div class="wrap">
-<h1>投资 / 交易体系（v3.1 纯 ETF 实盘工作台版）</h1>
-<p class="sub">极简双账户结构（中风险（宽基ETF） + 低风险（债基ETF））· 多市场独立状态机 · 40%–90% 权益走廊 · 成交自动回填与溢价熔断｜2026-12-01</p>
+<h1>投资交易体系V3.1</h1>
+<p class="sub">双账户配置 · 四市场状态机 · 40%–90% 权益走廊 · 条件单试算</p>
 
 <div class="kpis doc-only">
-  <div class="kpi"><div class="n">90 / 70 / 40%</div><div class="l">纯宽基 ETF 三态配额（无单一公司暴雷）</div></div>
-  <div class="kpi"><div class="n">70% / 30% T</div><div class="l">分层上限：单一宽基 ≤70% · 行业/主题 ≤30%</div></div>
-  <div class="kpi"><div class="n">30 / 40 / 50</div><div class="l">VIX 四级递进 + VIX/VIX3M 期限倒挂</div></div>
-  <div class="kpi"><div class="n">全自动闭环</div><div class="l">多标的档案 + 成交回填 3.2 + 一键复制挂单</div></div>
+  <div class="kpi"><div class="n">90 / 70 / 40%</div><div class="l">中风险三态目标（低估/正常/高估）</div></div>
+  <div class="kpi"><div class="n">70% / 30% T</div><div class="l">单宽基 ≤70% · 行业/主题 ≤30%</div></div>
+  <div class="kpi"><div class="n">30 / 40 / 50</div><div class="l">VIX 四级递进 + 期限倒挂</div></div>
+  <div class="kpi"><div class="n">实盘闭环</div><div class="l">成交回填 3.2 · 一键复制挂单</div></div>
 </div>
 
 <div class="doc-only">
-<h2 id="sec-rules">一、核心体系规则（R1–R8 · 纯 ETF 双账户版）</h2>
+<h2 id="sec-rules">一、核心规则（R1–R8）</h2>
 
 <div class="rule"><b class="rn">R1 双账户分层与条件底线。</b>投资账户 = ① <b>中风险（宽基ETF）</b>（以宽基指数 ETF 为绝对核心，辅以可选行业/主题 ETF）② <b>低风险（债基ETF）</b>（货币 ETF / 短债 / 国债 ETF，T+0 回转、T+1 可取，统一承担现金与弹药功能）；另设两年生活金 + 应急金完全出表。<b>条件短久期底线</b>：常态及高估态，低风险账户中至少占总资产 <b>20%</b> 配置短久期/货币类品种；进入深度低估态动用弹药释放至 <b>10% 硬底</b>时，剩余的 ≥10% T 须 <b>100%</b> 为短久期/货币类。严守全局权益走廊：<b>永不空仓（宽基 ETF ≥40%）、永不满仓（宽基 ETF ≤90%）</b>。建议核心跟踪池控制在 3–5 只 ETF。</div>
 
-<div class="rule"><b class="rn">R2 多市场独立状态机与滞回缓冲。</b>固定单一数据源与 10 年窗口、每月留快照；按指数属性适配主指标（宽基 PE-TTM 辅以前瞻 PE、周期金融 PB、红利指数采用<b>税后股息率</b>）。<b>各市场（美股 / 港股 / A股）独立判定三态</b>，设 ±3pt 滞回缓冲：<b>进高估 &gt;83% / 出 &lt;77%；进低估 &lt;17% / 出 &gt;23%</b>（美股高估态须叠加 <b>ERP 处于历史低位</b>二次确认）。全组合宽基 ETF 与低风险目标比例由各市场状态按基准权重加权汇总，受全局 40%–90% 走廊约束；总资产 T 与各市场持仓统一折算为<b>人民币口径</b>核算。月度复核、季度再平衡（偏离 ±5pt 或单月净出入金 &gt;10% T 触发）。</div>
+<div class="rule"><b class="rn">R2 多市场独立状态机与滞回缓冲。</b>固定单一数据源与 10 年窗口、每月留快照；按指数属性适配主指标（宽基 PE-TTM 辅以前瞻 PE、周期金融 PB、红利指数采用<b>税后股息率</b>）。<b>各市场（美股 / A股 / 港股 / 其他市场）独立判定三态</b>，设 ±3pt 滞回缓冲：<b>进高估 &gt;83% / 出 &lt;77%；进低估 &lt;17% / 出 &gt;23%</b>（美股高估态须叠加 <b>ERP 处于历史低位</b>二次确认）。全组合宽基 ETF 与低风险目标比例由各市场状态按基准权重加权汇总，受全局 40%–90% 走廊约束；总资产 T 与各市场持仓统一折算为<b>人民币口径</b>核算。月度复核、季度再平衡（偏离 ±5pt 或单月净出入金 &gt;10% T 触发）。</div>
 
 <div class="rule"><b class="rn">R3 四级资金链路与快照锁定。</b>总资产 T → 各市场汇总（或单市场子池）宽基 ETF 配额 Q 与总需调整 ΔQ（Q − 当前实际）→ 单标的本次分批买入预算 <b>B = min(max(0, ΔQ) × 标的权重, 分层上限剩余空间)</b> → 子预算切分。<b>快照锁定</b>：低估剧本启动时锁定本轮总预算 B，不因下跌中市值缩水而反复重算漂移（仅在财报下修或大额出入金 &gt;10% T 时重算）。<b>分层上限</b>：单一宽基指数 ETF ≤70% T、单一行业/主题 ETF ≤30% T。<b>左右侧预算协同</b>：主剧本 <b>B_main = 80% B</b>、尾部预留 <b>B_tail = 20% B</b>、右侧额度 <b>B_right = min(50% B, 剩余未用主预算)</b>，严守「左 + 右 + 尾 ≤ B」。</div>
 
@@ -193,80 +195,113 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 <div class="rule"><b class="rn">R8 硬约束、通道预案与复盘。</b>低风险账户常态 ≥30%、低估态硬底 <b>≥10%</b>；单一宽基 ETF ≤70% T、单一行业/主题 ETF ≤30% T；低估态未触发条件单总额 ≤弹药池可释放额；<b>QDII 场内溢价 &gt;2.5% 暂停场内条件单</b>（若同步遭遇场外限购，转入预设低溢价互换标的池，严禁高溢价硬追）；行业/主题 ETF 触发不可逆逻辑破坏时直接分 1–2 笔清仓退出（核心宽基不适用清仓）；严禁杠杆；打满 B 即停；单笔实际佣金占比 &lt;0.3%；触发后只执行不重判。逐笔留档并按年做样本外参数复盘。</div>
 </div>
 
-<h2 id="sec-acct">二、双账户权重与四级资金链路</h2>
+<h2 id="sec-acct">二、双账户与资金链路</h2>
 <div class="table-wrap doc-only">
 <table>
-<thead><tr><th>单市场有效状态（经 R2 缓冲带判定）</th><th class="num">中风险（宽基ETF）</th><th class="num">低风险（债基ETF）</th><th class="num">合计</th><th>核心动作</th></tr></thead>
+<thead><tr><th>市场状态</th><th class="num">中风险（宽基ETF）</th><th class="num">低风险（债基ETF）</th><th class="num">合计</th><th>操作</th></tr></thead>
 <tbody>
-<tr><td><b>深度低估</b>（进 &lt;17% / 出 &gt;23%）</td><td class="num"><b>90%</b></td><td class="num">10%</td><td class="num">100%</td><td>动用弹药池，按 R5 / R6 执行条件单（剩余 10% 低风险 100% 配短久期）</td></tr>
-<tr><td><b>正常态</b>（20%–80% 缓冲内）</td><td class="num"><b>70%</b></td><td class="num">30%</td><td class="num">100%</td><td>维持底仓 + 新增现金流按 R4 阶梯定投该市场宽基（≥20% T 短久期）</td></tr>
-<tr><td><b>高估</b>（进 &gt;83% / 出 &lt;77%）</td><td class="num"><b>40%</b></td><td class="num">60%</td><td class="num">100%</td><td>按 R7 优先级仲裁分批减仓（核心宽基永久保 ≥50% 底仓）</td></tr>
+<tr><td><b>深度低估</b>（进 &lt;17% / 出 &gt;23%）</td><td class="num"><b>90%</b></td><td class="num">10%</td><td class="num">100%</td><td>动用弹药，按 R5/R6 挂单（剩余 10% 全配短久期）</td></tr>
+<tr><td><b>正常态</b>（20%–80% 缓冲内）</td><td class="num"><b>70%</b></td><td class="num">30%</td><td class="num">100%</td><td>维持底仓 + 新增现金流按 R4 定投（≥20% T 短久期）</td></tr>
+<tr><td><b>高估</b>（进 &gt;83% / 出 &lt;77%）</td><td class="num"><b>40%</b></td><td class="num">60%</td><td class="num">100%</td><td>按 R7 分批减仓（核心宽基保 ≥50% 底仓）</td></tr>
 </tbody>
 </table>
 </div>
 <div class="chart-box"><canvas id="chartState"></canvas></div>
 
-<h3>2.1 多市场状态汇总与双账户调仓试算器</h3>
+<h3>2.1 四市场持仓与调仓试算</h3>
 <div class="card">
   <div class="form-row" style="margin-bottom:10px">
-    <div class="field"><label>总资产 T (人民币元)</label><input id="acctT" type="number" value="1000000" step="10000"></div>
-    <div class="field"><label>当前实际中风险（宽基ETF）(元)</label><input id="curEtf" type="number" value="700000" step="10000"></div>
-    <div class="field"><label>当前实际低风险（债基ETF）(元)</label><input id="curBond" type="number" value="300000" step="10000"></div>
-    <label class="chk-inline"><input type="checkbox" id="autoSumT" checked><span>由双账户自动求和同步 T</span></label>
-    <button type="button" id="btnSyncCur" class="sec" title="按总资产T的正常态比例(70/30)填充当前持仓">按正常态填充</button>
-    <button type="button" id="btnRollMonth" class="teal-btn" title="每月初复核用：一键将当前计算出的三地有效状态设为上月有效状态">月末一键结转</button>
+    <div class="field"><label>总资产 T (元)</label><input id="acctT" type="number" value="80000" step="1000"></div>
+    <div class="field"><label>中风险（宽基ETF）合计</label><input id="curEtf" type="number" value="50000" step="1000"></div>
+    <div class="field"><label>低风险（债基ETF）合计</label><input id="curBond" type="number" value="30000" step="1000"></div>
+    <label class="chk-inline"><input type="checkbox" id="autoSumT" checked><span>四市场自动求和</span></label>
+    <button type="button" id="btnSyncCur" class="sec" title="按总资产T及各市场权重，以正常态(70/30)填充四市场持仓">按正常态填充</button>
+    <button type="button" id="btnRollMonth" class="teal-btn" title="将当前四市场状态设为上月状态">月末结转</button>
   </div>
 
   <div class="mkt-grid">
     <div class="mkt-box">
-      <div class="mkt-head"><span>美股市场（SPX / NDX）</span><span id="tagUS" class="tag t-blue">-</span></div>
+      <div class="mkt-head"><span>美股市场</span><span id="tagUS" class="tag t-blue">-</span></div>
       <div class="form-row" style="gap:8px">
-        <div class="field" style="flex:1"><label>基准权重 (%)</label><input id="wUS" type="number" value="40" min="0" max="100" step="5"></div>
-        <div class="field" style="flex:1"><label>10年分位 (%)</label><input id="pctUS" type="number" value="85.0" min="0" max="100" step="0.5"></div>
+        <div class="field" style="flex:1"><label>权重 (%)</label><input id="wUS" type="number" value="60" min="0" max="100" step="5"></div>
+        <div class="field" style="flex:1"><label>10年分位 (%)</label><input id="pctUS" type="number" value="33.23" min="0" max="100" step="0.5"></div>
       </div>
-      <div class="field"><label>上月有效状态</label>
+      <div class="form-row" style="gap:8px">
+        <div class="field" style="flex:1"><label>中风险（宽基ETF）</label><input id="curEtfUS" type="number" value="40000" min="0" step="1000"></div>
+        <div class="field" style="flex:1"><label>低风险（债基ETF）</label><input id="curBondUS" type="number" value="18000" min="0" step="1000"></div>
+      </div>
+      <div class="field"><label>上月状态</label>
         <select id="prevUS">
-          <option value="normal">正常态</option>
+          <option value="normal" selected>正常态</option>
           <option value="low">深度低估</option>
-          <option value="high" selected>高估态</option>
-          <option value="auto">首次 / 20-80 直判</option>
+          <option value="high">高估态</option>
+          <option value="auto">首次直判</option>
         </select>
       </div>
-      <label class="chk-inline"><input type="checkbox" id="erpUS" checked><span>ERP 处于历史低位（高估二次确认）</span></label>
+      <label class="chk-inline"><input type="checkbox" id="erpUS"><span>ERP 低位（高估确认）</span></label>
     </div>
 
     <div class="mkt-box">
-      <div class="mkt-head"><span>港股市场（恒指 / 红利）</span><span id="tagHK" class="tag t-blue">-</span></div>
+      <div class="mkt-head"><span>A股市场</span><span id="tagCN" class="tag t-blue">-</span></div>
       <div class="form-row" style="gap:8px">
-        <div class="field" style="flex:1"><label>基准权重 (%)</label><input id="wHK" type="number" value="30" min="0" max="100" step="5"></div>
-        <div class="field" style="flex:1"><label>10年分位 (%)</label><input id="pctHK" type="number" value="15.0" min="0" max="100" step="0.5"></div>
+        <div class="field" style="flex:1"><label>权重 (%)</label><input id="wCN" type="number" value="40" min="0" max="100" step="5"></div>
+        <div class="field" style="flex:1"><label>10年分位 (%)</label><input id="pctCN" type="number" value="3.67" min="0" max="100" step="0.5"></div>
       </div>
-      <div class="field"><label>上月有效状态</label>
+      <div class="form-row" style="gap:8px">
+        <div class="field" style="flex:1"><label>中风险（宽基ETF）</label><input id="curEtfCN" type="number" value="10000" min="0" step="1000"></div>
+        <div class="field" style="flex:1"><label>低风险（债基ETF）</label><input id="curBondCN" type="number" value="12000" min="0" step="1000"></div>
+      </div>
+      <div class="field"><label>上月状态</label>
+        <select id="prevCN">
+          <option value="normal">正常态</option>
+          <option value="low" selected>深度低估</option>
+          <option value="high">高估态</option>
+          <option value="auto">首次直判</option>
+        </select>
+      </div>
+      <div style="font-size:11.5px;color:var(--mut);margin-top:4px">周期金融按 PB，宽基按 PE-TTM</div>
+    </div>
+
+    <div class="mkt-box">
+      <div class="mkt-head"><span>港股市场</span><span id="tagHK" class="tag t-blue">-</span></div>
+      <div class="form-row" style="gap:8px">
+        <div class="field" style="flex:1"><label>权重 (%)</label><input id="wHK" type="number" value="0" min="0" max="100" step="5"></div>
+        <div class="field" style="flex:1"><label>10年分位 (%)</label><input id="pctHK" type="number" value="72.20" min="0" max="100" step="0.5"></div>
+      </div>
+      <div class="form-row" style="gap:8px">
+        <div class="field" style="flex:1"><label>中风险（宽基ETF）</label><input id="curEtfHK" type="number" value="0" min="0" step="1000"></div>
+        <div class="field" style="flex:1"><label>低风险（债基ETF）</label><input id="curBondHK" type="number" value="0" min="0" step="1000"></div>
+      </div>
+      <div class="field"><label>上月状态</label>
         <select id="prevHK">
           <option value="normal" selected>正常态</option>
           <option value="low">深度低估</option>
           <option value="high">高估态</option>
-          <option value="auto">首次 / 20-80 直判</option>
+          <option value="auto">首次直判</option>
         </select>
       </div>
-      <div style="font-size:11.5px;color:var(--mut);margin-top:4px">红利类统一按税后股息率口径</div>
+      <div style="font-size:11.5px;color:var(--mut);margin-top:4px">红利按税后股息率</div>
     </div>
 
     <div class="mkt-box">
-      <div class="mkt-head"><span>A股市场（沪深300 / 中证）</span><span id="tagCN" class="tag t-blue">-</span></div>
+      <div class="mkt-head"><span>其他市场</span><span id="tagOT" class="tag t-blue">-</span></div>
       <div class="form-row" style="gap:8px">
-        <div class="field" style="flex:1"><label>基准权重 (%)</label><input id="wCN" type="number" value="30" min="0" max="100" step="5"></div>
-        <div class="field" style="flex:1"><label>10年分位 (%)</label><input id="pctCN" type="number" value="42.0" min="0" max="100" step="0.5"></div>
+        <div class="field" style="flex:1"><label>权重 (%)</label><input id="wOT" type="number" value="0" min="0" max="100" step="5"></div>
+        <div class="field" style="flex:1"><label>10年分位 (%)</label><input id="pctOT" type="number" value="50.00" min="0" max="100" step="0.5"></div>
       </div>
-      <div class="field"><label>上月有效状态</label>
-        <select id="prevCN">
+      <div class="form-row" style="gap:8px">
+        <div class="field" style="flex:1"><label>中风险（宽基ETF）</label><input id="curEtfOT" type="number" value="0" min="0" step="1000"></div>
+        <div class="field" style="flex:1"><label>低风险（债基ETF）</label><input id="curBondOT" type="number" value="0" min="0" step="1000"></div>
+      </div>
+      <div class="field"><label>上月状态</label>
+        <select id="prevOT">
           <option value="normal" selected>正常态</option>
           <option value="low">深度低估</option>
           <option value="high">高估态</option>
-          <option value="auto">首次 / 20-80 直判</option>
+          <option value="auto">首次直判</option>
         </select>
       </div>
-      <div style="font-size:11.5px;color:var(--mut);margin-top:4px">周期金融按 PB，宽基按 PE-TTM</div>
+      <div style="font-size:11.5px;color:var(--mut);margin-top:4px">日欧 / 印度 / 商品等 ETF</div>
     </div>
   </div>
 
@@ -277,54 +312,55 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 <div class="profile-bar">
   <div class="profile-tabs" id="profileTabs"></div>
   <div class="profile-actions">
-    <input type="text" id="newAssetName" placeholder="新 ETF 名称 (如 纳指100)" style="min-width:155px;padding:5px 8px;font-size:12.5px">
-    <button type="button" id="btnAddAsset" class="sec" style="padding:5px 10px;font-size:12.5px">+ 新增标的</button>
-    <button type="button" id="btnDelAsset" class="warn-btn" style="padding:5px 10px;font-size:12.5px" title="删除当前选中标的档案">删除当前</button>
+    <input type="text" id="newAssetName" placeholder="新增标的" style="min-width:155px;padding:5px 8px;font-size:12.5px">
+    <button type="button" id="btnAddAsset" class="sec" style="padding:5px 10px;font-size:12.5px">+ 新增</button>
+    <button type="button" id="btnDelAsset" class="warn-btn" style="padding:5px 10px;font-size:12.5px" title="删除当前选中标的档案">删除</button>
   </div>
 </div>
 
-<h3>2.2 四级资金链路（当前标的：<span id="lblActiveAsset1" style="color:var(--blue)">-</span>）</h3>
+<h3>2.2 资金链路（<span id="lblActiveAsset1" style="color:var(--blue)">-</span>）</h3>
 <div class="card">
   <div class="sync-bar" id="chainSyncBar">已同步：总资产 T = <b>1,000,000</b> 元</div>
   <div class="form-row">
-    <div class="field"><label>预算来源（跨市场轮动切换）</label>
-      <select id="chainScope" style="min-width:190px">
-        <option value="portfolio" selected>全组合净增量 ΔQ（默认汇总）</option>
-        <option value="US">美股子池独立 ΔQ（卖高买低）</option>
-        <option value="HK">港股子池独立 ΔQ（卖高买低）</option>
-        <option value="CN">A股子池独立 ΔQ（卖高买低）</option>
+    <div class="field"><label>预算来源</label>
+      <select id="chainScope" style="min-width:195px">
+        <option value="portfolio" selected>全组合 ΔQ</option>
+        <option value="US">美股子池 ΔQ</option>
+        <option value="CN">A股子池 ΔQ</option>
+        <option value="HK">港股子池 ΔQ</option>
+        <option value="OT">其他市场子池 ΔQ</option>
       </select>
     </div>
-    <div class="field"><label>标的类别（决定分层上限）</label>
+    <div class="field"><label>标的类别</label>
       <select id="chainType" style="min-width:220px">
-        <option value="all">全组合（上限90%T）</option>
-        <option value="broad" selected>单一宽基指数ETF（上限70%T）</option>
-        <option value="sector">单一行业/主题ETF（上限30%T）</option>
+        <option value="all">全组合（≤90%T）</option>
+        <option value="broad" selected>宽基ETF（≤70%T）</option>
+        <option value="sector">行业/主题ETF（≤30%T）</option>
       </select>
     </div>
-    <div class="field"><label>该标的占本轮新增权重 (%)</label><input id="chainWeight" type="number" value="50" min="0" max="100" step="5"></div>
-    <div class="field"><label>该标的当前已持有 (元，0=新建仓)</label><input id="chainCurHold" type="number" value="200000" min="0" step="10000"></div>
-    <div class="field"><label>主剧本占比 (%)</label><input id="chainMainPct" type="number" value="80" min="50" max="100" step="5"></div>
-    <button type="button" id="btnLockB" class="sec" title="按 R3 规则锁定本轮快照预算 B，防止下跌过程中 ΔQ 漂移">锁定快照 B</button>
-    <button type="button" id="btnChainPush" class="teal-btn">一键带入 4.1 与 3.2</button>
+    <div class="field"><label>本轮新增权重 (%)</label><input id="chainWeight" type="number" value="50" min="0" max="100" step="5"></div>
+    <div class="field"><label>当前已持有 (元)</label><input id="chainCurHold" type="number" value="200000" min="0" step="10000"></div>
+    <div class="field"><label>主剧本 (%)</label><input id="chainMainPct" type="number" value="80" min="50" max="100" step="5"></div>
+    <button type="button" id="btnLockB" class="sec" title="锁定本轮预算 B，防止下跌漂移">锁定 B</button>
+    <button type="button" id="btnChainPush" class="teal-btn">带入 4.1 / 3.2</button>
     <span id="chainPushMsg" class="toast-inline"></span>
   </div>
   <div class="chain" id="chainCards">
     <div class="step"><b>① 总资产 T</b><div class="val" id="cStep1">-</div><span id="cStep1Sub">同步自 2.1</span></div>
     <div class="arrow">→</div>
-    <div class="step"><b>② 中风险（宽基ETF）总需调整 ΔQ</b><div class="val" id="cStep2">-</div><span id="cStep2Sub">-</span></div>
+    <div class="step"><b>② 中风险 ΔQ</b><div class="val" id="cStep2">-</div><span id="cStep2Sub">-</span></div>
     <div class="arrow">→</div>
-    <div class="step highlight"><b>③ 本次分批买入预算 B</b><div class="val" id="cStep3">-</div><span id="cStep3Sub">-</span></div>
+    <div class="step highlight"><b>③ 买入预算 B</b><div class="val" id="cStep3">-</div><span id="cStep3Sub">-</span></div>
     <div class="arrow">→</div>
-    <div class="step"><b>④ 子预算切分（基于本次 B）</b><div class="val" id="cStep4">-</div><span id="cStep4Sub">-</span></div>
+    <div class="step"><b>④ 主剧本 / 尾部</b><div class="val" id="cStep4">-</div><span id="cStep4Sub">-</span></div>
   </div>
   <div id="chainOut" style="margin-top:8px"></div>
 </div>
 
-<h2 id="sec-timing">三、择时三件套与月度定投速算</h2>
+<h2 id="sec-timing">三、择时与定投</h2>
 
 <div class="doc-only">
-<h3>3.1 跨市场波动率四级递进（纯 ETF 版 · R5）</h3>
+<h3>3.1 波动率四级递进（R5）</h3>
 <div class="table-wrap">
 <table>
 <thead><tr><th style="width:135px">波动率档位<br><span style="font-weight:400;font-size:11px">(美股VIX基准)</span></th><th style="width:195px">跨市场对应参考</th><th>买入侧动作（该市场低估前提下）</th><th>风控约束</th></tr></thead>
@@ -339,27 +375,27 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 <p class="src">卖出侧波动率仅作否决项：本市场波动率急升 &gt;40（恐慌急杀）时暂停追卖，待情绪平复再按估值复核。</p>
 </div>
 
-<h3>3.2 右侧均线四条件与水位线自检器（当前标的：<span id="lblActiveAsset2" style="color:var(--blue)">-</span>）</h3>
+<h3>3.2 右侧均线自检（<span id="lblActiveAsset2" style="color:var(--blue)">-</span>）</h3>
 <div class="card">
-  <p style="font-size:13px;color:var(--mut);margin:0 0 10px">前置：<b>本轮曾触及深度低估态 + 已反弹 ≥5% 或站上 MA20 + 当前分位 ≤60%</b>。左侧下跌已用金额会自动同步自 4.1 已勾选成交档位。</p>
+  <p style="font-size:13px;color:var(--mut);margin:0 0 10px">前置：<b>曾触及低估 + 反弹 ≥5% 或站上 MA20 + 分位 ≤60%</b>。左侧已用自动同步自 4.1。</p>
   <div class="form-row" style="margin-bottom:10px">
-    <div class="field"><label>单标的本轮总预算 B (元)</label><input id="maB" type="number" value="120000" step="5000"></div>
-    <div class="field"><label>主剧本占比 (%)</label><input id="maMainPct" type="number" value="80" min="50" max="100" step="5"></div>
-    <div class="field"><label>左侧下跌已用金额 (自动回填/可微调)</label><input id="maLeftUsed" type="number" value="0" step="1000"></div>
-    <div class="field"><label>当前 10 年估值分位 (%)</label><input id="maCurPct" type="number" value="28" step="1"></div>
-    <div class="field"><label>本轮最高已触发档位 (0–4)</label><input id="maHighWater" type="number" value="0" min="0" max="4" step="1"></div>
-    <button type="button" id="btnMaReset" class="sec" title="分位超 60% 或进入新周期时清零水位线与勾选">重置右侧周期</button>
+    <div class="field"><label>预算 B (元)</label><input id="maB" type="number" value="120000" step="5000"></div>
+    <div class="field"><label>主剧本 (%)</label><input id="maMainPct" type="number" value="80" min="50" max="100" step="5"></div>
+    <div class="field"><label>左侧已用 (元)</label><input id="maLeftUsed" type="number" value="0" step="1000"></div>
+    <div class="field"><label>当前分位 (%)</label><input id="maCurPct" type="number" value="28" step="1"></div>
+    <div class="field"><label>已触发水位 (0–4)</label><input id="maHighWater" type="number" value="0" min="0" max="4" step="1"></div>
+    <button type="button" id="btnMaReset" class="sec" title="清零水位线与勾选">重置周期</button>
   </div>
   <div class="ma-grid" id="maChecks">
-    <label class="ma-item"><input type="checkbox" id="ma1"><span><b>①</b> 收盘价连续 2 天重新站上 <b>MA20</b></span></label>
-    <label class="ma-item"><input type="checkbox" id="ma2"><span><b>②</b> 收盘价有效站稳 <b>MA50</b>（中期生命线）</span></label>
-    <label class="ma-item"><input type="checkbox" id="ma3"><span><b>③</b> 价格位于 <b>MA200</b>（牛熊线）上方</span></label>
-    <label class="ma-item"><input type="checkbox" id="ma4"><span><b>④</b> 均线形成 <b>MA20 &gt; MA50 &gt; MA200</b> 多头排列</span></label>
+    <label class="ma-item"><input type="checkbox" id="ma1"><span><b>①</b> 连续 2 日站上 <b>MA20</b></span></label>
+    <label class="ma-item"><input type="checkbox" id="ma2"><span><b>②</b> 站稳 <b>MA50</b></span></label>
+    <label class="ma-item"><input type="checkbox" id="ma3"><span><b>③</b> 位于 <b>MA200</b> 上方</span></label>
+    <label class="ma-item"><input type="checkbox" id="ma4"><span><b>④</b> <b>MA20 &gt; MA50 &gt; MA200</b> 多头排列</span></label>
   </div>
   <div id="maOut" style="margin-top:10px"></div>
 </div>
 
-<h3>3.3 正常态月度定投速算器（R4）</h3>
+<h3>3.3 月度定投速算（R4）</h3>
 <div class="table-wrap doc-only">
 <table>
 <thead><tr><th style="width:235px;white-space:nowrap">该市场 10 年主指标分位</th><th style="width:130px">定投系数</th><th>规则说明（只用新增现金流，不动弹药池）</th></tr></thead>
@@ -373,46 +409,46 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 </div>
 <div class="card">
   <div class="form-row">
-    <div class="field"><label>本月新增可投现金流 (元，用于正常态定投)</label><input id="dcaCash" type="number" value="10000" min="0" step="1000" style="min-width:220px"></div>
-    <button type="button" id="btnDca" class="sec">重算本月定投</button>
+    <div class="field"><label>本月新增现金流 (元)</label><input id="dcaCash" type="number" value="10000" min="0" step="1000" style="min-width:220px"></div>
+    <button type="button" id="btnDca" class="sec">重算</button>
   </div>
   <div id="dcaOut" style="margin-top:10px"></div>
 </div>
 
-<h2 id="sec-calc">四、估值分位反推条件单（成交闭环 + 一键复制挂单）</h2>
+<h2 id="sec-calc">四、条件单试算</h2>
 <div class="ok doc-only"><b>平缓扩展反推公式</b>：PE/PB 买入 <code>D_tot = 1 − (1 − s) × (V₀ / V₂₀)</code>；税后股息率买入 <code>D_tot = 1 − (1 − s) × (DY_start / DY_max)</code>；第 i 档触发价 <code>P × (1 − i·D_tot/N)</code>。勾选“已成交”自动汇总已用额并回填 3.2，同时校验未触发挂单额是否超过弹药池可释放上限。</div>
 
 <div class="sec-head-bar">
-  <h3>4.1 买入条件单试算器（当前标的：<span id="lblActiveAsset3" style="color:var(--blue)">-</span>）</h3>
+  <h3>4.1 买入条件单（<span id="lblActiveAsset3" style="color:var(--blue)">-</span>）</h3>
   <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <button type="button" id="btnCopyBuy" class="teal-btn" style="padding:5px 11px;font-size:12.5px">一键复制买入挂单清单</button>
-    <button type="button" id="btnClearFills" class="sec" style="padding:5px 10px;font-size:12.5px">清空已成交勾选</button>
+    <button type="button" id="btnCopyBuy" class="teal-btn" style="padding:5px 11px;font-size:12.5px">复制买入单</button>
+    <button type="button" id="btnClearFills" class="sec" style="padding:5px 10px;font-size:12.5px">清空已成交</button>
   </div>
 </div>
 <div class="card">
   <div class="form-row">
-    <div class="field"><label>主指标类型</label>
+    <div class="field"><label>估值指标</label>
       <select id="buyMetric" style="min-width:130px">
         <option value="PE">PE-TTM（宽基）</option>
         <option value="PB">PB（周期/金融）</option>
         <option value="DY">税后股息率 %（红利）</option>
       </select>
     </div>
-    <div class="field"><label id="lblBuyV1">PE₂₀（20%分位）</label><input id="buyV1" type="number" value="22.11" step="0.01"></div>
-    <div class="field"><label id="lblBuyV2">PE₀（0%极值最小）</label><input id="buyV2" type="number" value="15.69" step="0.01"></div>
-    <div class="field"><label>起始基准价 P (人民币)</label><input id="buyP" type="number" value="1.500" step="0.001"></div>
-    <div class="field"><label>单标的预算 B (元)</label><input id="buyB" type="number" value="120000" step="5000"></div>
-    <div class="field"><label>主剧本占比 (%)</label><input id="buyMainPct" type="number" value="80" min="50" max="100" step="5"></div>
-    <div class="field"><label>主剧本档数 N</label><input id="buyN" type="number" value="8" min="2" max="16" step="1"></div>
-    <div class="field"><label>权重模式</label>
+    <div class="field"><label id="lblBuyV1">PE₂₀ (20%分位)</label><input id="buyV1" type="number" value="22.11" step="0.01"></div>
+    <div class="field"><label id="lblBuyV2">PE₀ (极值)</label><input id="buyV2" type="number" value="15.69" step="0.01"></div>
+    <div class="field"><label>基准价 P</label><input id="buyP" type="number" value="1.500" step="0.001"></div>
+    <div class="field"><label>预算 B (元)</label><input id="buyB" type="number" value="120000" step="5000"></div>
+    <div class="field"><label>主剧本 (%)</label><input id="buyMainPct" type="number" value="80" min="50" max="100" step="5"></div>
+    <div class="field"><label>档数 N</label><input id="buyN" type="number" value="8" min="2" max="16" step="1"></div>
+    <div class="field"><label>权重</label>
       <select id="buyMode" style="min-width:120px">
         <option value="pyramid">金字塔递增</option>
         <option value="spindle">纺锤权重</option>
         <option value="equal">等额</option>
       </select>
     </div>
-    <div class="field"><label>盈利下修压力 s (%)</label><input id="buyStress" type="number" value="0" min="0" max="40" step="5"></div>
-    <div class="field"><label>最小交易单位</label>
+    <div class="field"><label>盈利下修 s (%)</label><input id="buyStress" type="number" value="0" min="0" max="40" step="5"></div>
+    <div class="field"><label>最小手数</label>
       <select id="buyLotSize" style="min-width:112px">
         <option value="100" selected>100 份 (A股/ETF)</option>
         <option value="1">1 份 (美股 ETF)</option>
@@ -420,9 +456,9 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
         <option value="500">500 份 (港股 ETF)</option>
       </select>
     </div>
-    <div class="field"><label>最低佣金 (元/笔)</label><input id="buyMinFee" type="number" value="5" min="0" max="50" step="1"></div>
-    <div class="field"><label>QDII 溢价率 (%)</label><input id="buyPremium" type="number" value="0" step="0.1" title=">2.5% 将触发 R8 场内买入熔断"></div>
-    <div class="field"><label>波动率档位 (VIX)</label>
+    <div class="field"><label>最低佣金(元)</label><input id="buyMinFee" type="number" value="5" min="0" max="50" step="1"></div>
+    <div class="field"><label>QDII 溢价 (%)</label><input id="buyPremium" type="number" value="0" step="0.1" title=">2.5% 将触发 R8 场内买入熔断"></div>
+    <div class="field"><label>波动率 (VIX)</label>
       <select id="buyVix" style="min-width:170px">
         <option value="lt30">&lt;30 宽基前 1–4 档</option>
         <option value="30-40" selected>30–40 核心宽基全档</option>
@@ -430,45 +466,45 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
         <option value="gt50">≥50 允许启用尾部档</option>
       </select>
     </div>
-    <label class="chk-inline"><input type="checkbox" id="buyTermInv"><span>VIX/VIX3M &gt; 1.0 期限倒挂</span></label>
+    <label class="chk-inline"><input type="checkbox" id="buyTermInv"><span>VIX 期限倒挂</span></label>
   </div>
   <div id="buyOut" style="margin-top:12px"></div>
   <div class="chart-box-sm"><canvas id="chartBuy"></canvas></div>
 </div>
 
 <div class="sec-head-bar">
-  <h3>4.2 卖出条件单试算器（当前标的：<span id="lblActiveAsset4" style="color:var(--blue)">-</span>）</h3>
-  <button type="button" id="btnCopySell" class="teal-btn" style="padding:5px 11px;font-size:12.5px">一键复制卖出挂单清单</button>
+  <h3>4.2 卖出条件单（<span id="lblActiveAsset4" style="color:var(--blue)">-</span>）</h3>
+  <button type="button" id="btnCopySell" class="teal-btn" style="padding:5px 11px;font-size:12.5px">复制卖出单</button>
 </div>
 <div class="card">
   <div class="form-row">
-    <div class="field"><label>标的类别（决定底仓红线）</label>
+    <div class="field"><label>标的类别</label>
       <select id="sellAssetType" style="min-width:190px">
-        <option value="core" selected>核心宽基 ETF（最高卖 50% 保底仓）</option>
-        <option value="satellite">行业 / 主题 ETF（高估可卖至 100%）</option>
+        <option value="core" selected>核心宽基（≤50%保底仓）</option>
+        <option value="satellite">行业/主题（可卖至100%）</option>
       </select>
     </div>
-    <div class="field"><label>主指标类型</label>
+    <div class="field"><label>估值指标</label>
       <select id="sellMetric" style="min-width:130px">
         <option value="PE">PE-TTM（宽基）</option>
         <option value="PB">PB（周期/金融）</option>
         <option value="DY">税后股息率 %（红利）</option>
       </select>
     </div>
-    <div class="field"><label id="lblSellV1">PE₈₀（80%分位）</label><input id="sellV1" type="number" value="30.00" step="0.01"></div>
-    <div class="field"><label id="lblSellV2">PE₁₀₀（100%极值最大）</label><input id="sellV2" type="number" value="42.00" step="0.01"></div>
-    <div class="field"><label>起始基准价 P</label><input id="sellP" type="number" value="2.000" step="0.001"></div>
-    <div class="field"><label>当前持仓 (份)</label><input id="sellS" type="number" value="50000" step="1000"></div>
-    <div class="field"><label>可交易比例 (%)</label><input id="sellT" type="number" value="50" min="5" max="100" step="5"></div>
+    <div class="field"><label id="lblSellV1">PE₈₀ (80%分位)</label><input id="sellV1" type="number" value="30.00" step="0.01"></div>
+    <div class="field"><label id="lblSellV2">PE₁₀₀ (极值)</label><input id="sellV2" type="number" value="42.00" step="0.01"></div>
+    <div class="field"><label>基准价 P</label><input id="sellP" type="number" value="2.000" step="0.001"></div>
+    <div class="field"><label>持仓 (份)</label><input id="sellS" type="number" value="50000" step="1000"></div>
+    <div class="field"><label>可卖比例 (%)</label><input id="sellT" type="number" value="50" min="5" max="100" step="5"></div>
     <div class="field"><label>档数 N</label><input id="sellN" type="number" value="8" min="2" max="16" step="1"></div>
-    <div class="field"><label>权重模式</label>
+    <div class="field"><label>权重</label>
       <select id="sellMode" style="min-width:155px">
-        <option value="spindle">纺锤（贴近 2-3-3-2）</option>
-        <option value="pyramid">递增（越涨卖越多）</option>
+        <option value="spindle">纺锤权重</option>
+        <option value="pyramid">递增权重</option>
         <option value="equal">等额</option>
       </select>
     </div>
-    <div class="field"><label>最小交易单位</label>
+    <div class="field"><label>最小手数</label>
       <select id="sellLotSize" style="min-width:112px">
         <option value="100" selected>100 份 (A股/ETF)</option>
         <option value="1">1 份 (美股 ETF)</option>
@@ -476,8 +512,8 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
         <option value="500">500 份 (港股 ETF)</option>
       </select>
     </div>
-    <div class="field"><label>最低佣金 (元/笔)</label><input id="sellMinFee" type="number" value="5" min="0" max="50" step="1"></div>
-    <div class="field"><label>本市场波动率观察</label><input id="sellVix" type="number" value="18" step="1"></div>
+    <div class="field"><label>最低佣金(元)</label><input id="sellMinFee" type="number" value="5" min="0" max="50" step="1"></div>
+    <div class="field"><label>市场波动率</label><input id="sellVix" type="number" value="18" step="1"></div>
   </div>
   <div id="sellOut" style="margin-top:12px"></div>
   <div class="chart-box-sm"><canvas id="chartSell"></canvas></div>
@@ -485,12 +521,12 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 
 <div class="note doc-only"><b>执行约束</b>：① 挂单一律用绝对价格并按最小交易单位取整（QDII 标的基准价 P 直接取<b>人民币计价的场内 ETF 现价</b>，避免汇率折算偏差），所有理论均价与总金额均以取整后实际成交额为准；② 指数财报季后按最新 EPS/BPS/税后 DPS 重算端点与挂单价，下修即作废旧单；③ 单笔实际佣金占比 &gt;0.3% 时减少档数 N 合并挂单；④ QDII 场内溢价率 &gt;2.5% 且场外限购时转入低溢价替代池，不硬追高溢价。</div>
 
-<h2 id="sec-exec">五、盘前清单、停手红线与一键复盘日志</h2>
+<h2 id="sec-exec">五、盘前清单与复盘</h2>
 <div class="grid2">
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <b>盘前交互式检查清单（自动留存）</b>
-      <button type="button" id="btnResetChk" class="sec" style="padding:3px 9px;font-size:12px">重置勾选</button>
+      <b>盘前检查清单</b>
+      <button type="button" id="btnResetChk" class="sec" style="padding:3px 9px;font-size:12px">重置</button>
     </div>
     <div class="prog-bar"><div class="prog-fill" id="chkFill"></div></div>
     <div id="chkStat" style="font-size:12px;color:var(--mut);margin-bottom:6px">已完成 0 / 12 项</div>
@@ -510,7 +546,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     </ul>
   </div>
   <div class="card doc-only">
-    <b>九条停手 / 失效条件（纯 ETF 红线）</b>
+    <b>停手红线（9 条）</b>
     <ul>
       <li><b>盈利恶化</b>：跟踪指数整体盈利转负增长或连续两季下修 → 停后续档位，叠加压力系数重算</li>
       <li><b>行业逻辑破坏</b>：行业/主题 ETF 遭遇不可逆政策逆转或产业衰退 → 直接分 1–2 笔清仓退出（核心宽基不适用此项）</li>
@@ -527,10 +563,10 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 
 <div class="card">
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-    <b>一键生成本次复盘日志（自动汇总当前 ETF 与市场快照）</b>
+    <b>复盘日志</b>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" id="btnCopyLogMd" class="teal-btn" style="padding:5px 11px;font-size:12.5px">复制 Markdown 复盘行</button>
-      <button type="button" id="btnCopyLogCsv" class="sec" style="padding:5px 11px;font-size:12.5px">复制 CSV 复盘行</button>
+      <button type="button" id="btnCopyLogMd" class="teal-btn" style="padding:5px 11px;font-size:12.5px">复制 Markdown</button>
+      <button type="button" id="btnCopyLogCsv" class="sec" style="padding:5px 11px;font-size:12.5px">复制 CSV</button>
     </div>
   </div>
   <div id="logPreview" style="font-family:monospace;font-size:12px;background:#fafbfd;border:1px solid var(--line);border-radius:6px;padding:10px;overflow-x:auto;white-space:pre-wrap;color:var(--ink)"></div>
@@ -538,7 +574,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 </div>
 
 <div class="disc">
-  <p style="margin:0">本文件为个人投资 / 交易规则系统（v3.1 纯 ETF 实盘工作台版），仅供纪律化执行与复盘记录，不构成任何投资建议。市场有风险，投资需谨慎。</p>
+  <p style="margin:0">投资交易体系V3.1，仅供个人纪律执行与复盘，不构成投资建议。市场有风险，投资需谨慎。</p>
 </div>
 </div>
 
@@ -609,9 +645,10 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
   var STATE_KEY = 'inv_sys_v31_pure_etf';
   var GLOBAL_IDS = [
     'acctT', 'curEtf', 'curBond', 'autoSumT',
-    'wUS', 'pctUS', 'prevUS', 'erpUS',
-    'wHK', 'pctHK', 'prevHK',
-    'wCN', 'pctCN', 'prevCN',
+    'wUS', 'pctUS', 'prevUS', 'erpUS', 'curEtfUS', 'curBondUS',
+    'wCN', 'pctCN', 'prevCN', 'curEtfCN', 'curBondCN',
+    'wHK', 'pctHK', 'prevHK', 'curEtfHK', 'curBondHK',
+    'wOT', 'pctOT', 'prevOT', 'curEtfOT', 'curBondOT',
     'dcaCash',
     'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12'
   ];
@@ -622,7 +659,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     'sellAssetType', 'sellMetric', 'sellV1', 'sellV2', 'sellP', 'sellS', 'sellT', 'sellN', 'sellMode', 'sellLotSize', 'sellMinFee', 'sellVix'
   ];
 
-  var DEFAULT_SNAPSHOT = {"version": "3.1-etf", "savedAt": "2026-12-01T05:18:37.825Z", "compactMode": true, "activeAssetId": "asset_1796099890095", "globalFields": {"acctT": "80000", "curEtf": "50000", "curBond": "30000", "autoSumT": true, "wUS": "60", "pctUS": "33.23", "prevUS": "normal", "erpUS": false, "wHK": "0", "pctHK": "72.20", "prevHK": "normal", "wCN": "40", "pctCN": "3.67", "prevCN": "low", "dcaCash": "2000", "c1": false, "c2": false, "c3": false, "c4": false, "c5": false, "c6": false, "c7": false, "c8": false, "c9": false, "c10": false, "c11": false, "c12": false}, "profiles": [{"id": "asset_1796099852168", "name": "全组合", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "portfolio", "chainType": "broad", "chainWeight": "100", "chainCurHold": "50000", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099885738", "name": "标普500", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "US", "chainType": "broad", "chainWeight": "50", "chainCurHold": "20000", "chainMainPct": "80", "maB": "1800", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "1800", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099890095", "name": "纳指100", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "US", "chainType": "broad", "chainWeight": "50", "chainCurHold": "20000", "chainMainPct": "80", "maB": "1800", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "1800", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099899407", "name": "沪深300", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099904651", "name": "中证500", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099932907", "name": "中证1000", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099945231", "name": "创业板50", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "100", "chainCurHold": "10000", "chainMainPct": "80", "maB": "8800", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": true, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "8800", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099975749", "name": "红利低波", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}]};
+  var DEFAULT_SNAPSHOT = {"version": "3.1-etf", "savedAt": "2026-12-01T05:18:37.825Z", "compactMode": true, "activeAssetId": "asset_1796099890095", "globalFields": {"acctT": "80000", "curEtf": "50000", "curBond": "30000", "autoSumT": true, "wUS": "60", "pctUS": "33.23", "prevUS": "normal", "erpUS": false, "wHK": "0", "pctHK": "72.20", "prevHK": "normal", "wCN": "40", "pctCN": "3.67", "prevCN": "low", "dcaCash": "2000", "c1": false, "c2": false, "c3": false, "c4": false, "c5": false, "c6": false, "c7": false, "c8": false, "c9": false, "c10": false, "c11": false, "c12": false, "curEtfUS": "40000", "curBondUS": "18000", "curEtfCN": "10000", "curBondCN": "12000", "curEtfHK": "0", "curBondHK": "0", "wOT": "0", "pctOT": "50.00", "prevOT": "normal", "curEtfOT": "0", "curBondOT": "0"}, "profiles": [{"id": "asset_1796099852168", "name": "全组合", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "portfolio", "chainType": "broad", "chainWeight": "100", "chainCurHold": "50000", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099885738", "name": "标普500", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "US", "chainType": "broad", "chainWeight": "50", "chainCurHold": "20000", "chainMainPct": "80", "maB": "1800", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "1800", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099890095", "name": "纳指100", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "US", "chainType": "broad", "chainWeight": "50", "chainCurHold": "20000", "chainMainPct": "80", "maB": "1800", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "1800", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099895001", "name": "道琼斯", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "US", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "0", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "0", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099899407", "name": "沪深300", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099904651", "name": "中证500", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099932907", "name": "中证1000", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099945231", "name": "创业板", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "100", "chainCurHold": "10000", "chainMainPct": "80", "maB": "8800", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": true, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "8800", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099975749", "name": "红利低波", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "broad", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "80000", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "80000", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "core", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099980001", "name": "消费", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "sector", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "0", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "0", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "satellite", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099980002", "name": "医药", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "sector", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "0", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "0", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "satellite", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}, {"id": "asset_1796099980003", "name": "医疗", "lockedB": null, "filledRows": {}, "fields": {"chainScope": "CN", "chainType": "sector", "chainWeight": "0", "chainCurHold": "0", "chainMainPct": "80", "maB": "0", "maMainPct": "80", "maLeftUsed": "0", "maCurPct": "42", "maHighWater": "0", "ma1": false, "ma2": false, "ma3": false, "ma4": false, "buyMetric": "PE", "buyV1": "11.50", "buyV2": "9.20", "buyP": "3.900", "buyB": "0", "buyMainPct": "80", "buyN": "8", "buyMode": "pyramid", "buyStress": "0", "buyLotSize": "100", "buyMinFee": "5", "buyPremium": "0", "buyVix": "lt30", "buyTermInv": false, "sellAssetType": "satellite", "sellMetric": "PE", "sellV1": "15.20", "sellV2": "19.50", "sellP": "4.800", "sellS": "40000", "sellT": "50", "sellN": "8", "sellMode": "spindle", "sellLotSize": "100", "sellMinFee": "5", "sellVix": "20"}}]};
 
   var appData = {
     compactMode: !!DEFAULT_SNAPSHOT.compactMode,
@@ -699,7 +736,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
   }
 
   function renderProfileTabs() {
-    var html = '<span style="font-size:12.5px;font-weight:700;color:var(--mut);margin-right:4px">当前跟踪 ETF（可拖拽排序）：</span>';
+    var html = '<span style="font-size:12.5px;font-weight:700;color:var(--mut);margin-right:4px">跟踪标的（可拖拽）：</span>';
     appData.profiles.forEach(function (p) {
       var cls = (p.id === appData.activeAssetId) ? 'ptab active' : 'ptab';
       var filledCnt = p.filledRows ? Object.keys(p.filledRows).filter(function (k) { return p.filledRows[k]; }).length : 0;
@@ -805,12 +842,12 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     if (!delPending) {
       delPending = true;
       $('btnDelAsset').textContent = '确认删除?';
-      delTimer = setTimeout(function () { delPending = false; $('btnDelAsset').textContent = '删除当前'; }, 3000);
+      delTimer = setTimeout(function () { delPending = false; $('btnDelAsset').textContent = '删除'; }, 3000);
       return;
     }
     clearTimeout(delTimer);
     delPending = false;
-    $('btnDelAsset').textContent = '删除当前';
+    $('btnDelAsset').textContent = '删除';
     var curName = getActiveProfile().name;
     appData.profiles = appData.profiles.filter(function (p) { return p.id !== appData.activeAssetId; });
     appData.activeAssetId = appData.profiles[0].id;
@@ -843,7 +880,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     } else {
       document.body.classList.remove('compact-mode');
       $('btnToggleMode').classList.remove('mode-on');
-      $('btnToggleMode').textContent = '极简工作台';
+      $('btnToggleMode').textContent = '极简模式';
     }
   }
 
@@ -851,7 +888,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     appData.compactMode = !appData.compactMode;
     applyCompactUI();
     saveState();
-    showToast(appData.compactMode ? '已切换至极简工作台（折叠静态规则）' : '已切换至完整规则文档视图');
+    showToast(appData.compactMode ? '已切换极简模式' : '已切换完整文档');
   });
 
   function applySnapshot(data) {
@@ -860,7 +897,19 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     appData.profiles = JSON.parse(JSON.stringify(data.profiles));
     appData.activeAssetId = data.activeAssetId || appData.profiles[0].id;
     applyCompactUI();
-    writeObjToFields(GLOBAL_IDS, data.globalFields);
+    var gf = JSON.parse(JSON.stringify(data.globalFields));
+    if (!('wOT' in gf)) { gf.wOT = '0'; gf.pctOT = '50.00'; gf.prevOT = 'normal'; }
+    if (!('curEtfUS' in gf)) {
+      var oldE = parseFloat(gf.curEtf) || 0, oldB = parseFloat(gf.curBond) || 0;
+      var w1 = parseFloat(gf.wUS) || 0, w2 = parseFloat(gf.wCN) || 0, w3 = parseFloat(gf.wHK) || 0, w4 = parseFloat(gf.wOT) || 0;
+      var ws = w1 + w2 + w3 + w4 || 100;
+      gf.curEtfUS = String(Math.round(oldE * w1 / ws)); gf.curBondUS = String(Math.round(oldB * w1 / ws));
+      gf.curEtfCN = String(Math.round(oldE * w2 / ws)); gf.curBondCN = String(Math.round(oldB * w2 / ws));
+      gf.curEtfHK = String(Math.round(oldE * w3 / ws)); gf.curBondHK = String(Math.round(oldB * w3 / ws));
+      gf.curEtfOT = String(Math.max(0, Math.round(oldE - parseFloat(gf.curEtfUS) - parseFloat(gf.curEtfCN) - parseFloat(gf.curEtfHK))));
+      gf.curBondOT = String(Math.max(0, Math.round(oldB - parseFloat(gf.curBondUS) - parseFloat(gf.curBondCN) - parseFloat(gf.curBondHK))));
+    }
+    writeObjToFields(GLOBAL_IDS, gf);
     acctCalc();
     loadActiveProfileToDOM();
     updateChkUI();
@@ -891,7 +940,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     stateChartInst = new Chart($('chartState').getContext('2d'), {
       type: 'bar',
       data: {
-        labels: ['多市场加权目标配额', '当前实际持仓占比'],
+        labels: ['目标配额', '当前实际'],
         datasets: [
           { label: '中风险（宽基ETF）', data: [tgtArr[0], curArr[0]], backgroundColor: '#185FA5', borderRadius: 3, maxBarThickness: 72, barPercentage: 0.48, categoryPercentage: 0.6 },
           { label: '低风险（债基ETF）', data: [tgtArr[1], curArr[1]], backgroundColor: '#0F6E56', borderRadius: 3, maxBarThickness: 72, barPercentage: 0.48, categoryPercentage: 0.6 }
@@ -927,40 +976,67 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     return st;
   }
 
+  var MKT_ORDER = [
+    { key: 'US', name: '美股市场', shortName: '美股', isUS: true },
+    { key: 'CN', name: 'A股市场', shortName: 'A股', isUS: false },
+    { key: 'HK', name: '港股市场', shortName: '港股', isUS: false },
+    { key: 'OT', name: '其他市场', shortName: '其他市场', isUS: false }
+  ];
+
   function acctCalc() {
-    var cE = val('curEtf'), cB = val('curBond');
-    if ($('autoSumT').checked && isFinite(cE) && isFinite(cB) && cE >= 0 && cB >= 0) {
-      var sumNow = Math.round(cE + cB);
-      if (sumNow > 0) $('acctT').value = sumNow;
+    var autoSum = $('autoSumT').checked;
+    var mktRaw = {};
+    var sumE = 0, sumB = 0, wSum = 0;
+    MKT_ORDER.forEach(function (m) {
+      var w = val('w' + m.key); w = isFinite(w) && w >= 0 ? w : 0;
+      var p = val('pct' + m.key); p = isFinite(p) ? p : 50;
+      var cE = val('curEtf' + m.key); cE = isFinite(cE) && cE >= 0 ? cE : 0;
+      var cB = val('curBond' + m.key); cB = isFinite(cB) && cB >= 0 ? cB : 0;
+      var st = judgeState(p, $('prev' + m.key).value, m.isUS, m.isUS ? $('erpUS').checked : true);
+      var tagEl = $('tag' + m.key);
+      if (tagEl) {
+        tagEl.className = 'tag ' + TAG_CLS[st];
+        tagEl.textContent = ACCT_NAME[st] + (m.isUS && p > 83 && !$('erpUS').checked ? ' (ERP缓冲)' : '');
+      }
+      sumE += cE; sumB += cB; wSum += w;
+      mktRaw[m.key] = { key: m.key, name: m.name, shortName: m.shortName, w: w, pct: p, curEtf: cE, curBond: cB, st: st };
+    });
+
+    if (autoSum) {
+      $('curEtf').value = Math.round(sumE);
+      $('curBond').value = Math.round(sumB);
+      if (sumE + sumB > 0) $('acctT').value = Math.round(sumE + sumB);
     }
+
     var T = val('acctT');
-    var wUS = val('wUS'), wHK = val('wHK'), wCN = val('wCN');
-    var pUS = val('pctUS'), pHK = val('pctHK'), pCN = val('pctCN');
-    if (!isFinite(T) || T <= 0 || !isFinite(wUS) || !isFinite(wHK) || !isFinite(wCN) || (wUS + wHK + wCN) <= 0) {
-      showErr('acctOut', '请输入有效的总资产 T 与各市场基准权重（权重之和须大于 0）。');
+    var totCurE = val('curEtf'), totCurB = val('curBond');
+    if (!isFinite(T) || T <= 0 || wSum <= 0) {
+      showErr('acctOut', '请输入有效的总资产 T（正数）与各市场基准权重（权重之和须大于 0）。');
       return;
     }
     var cur = [
-      isFinite(cE) && cE >= 0 ? cE : T * 0.70,
-      isFinite(cB) && cB >= 0 ? cB : T * 0.30
+      isFinite(totCurE) && totCurE >= 0 ? totCurE : sumE,
+      isFinite(totCurB) && totCurB >= 0 ? totCurB : sumB
     ];
     var curSum = cur[0] + cur[1];
 
-    var stUS = judgeState(isFinite(pUS) ? pUS : 50, $('prevUS').value, true, $('erpUS').checked);
-    var stHK = judgeState(isFinite(pHK) ? pHK : 50, $('prevHK').value, false, true);
-    var stCN = judgeState(isFinite(pCN) ? pCN : 50, $('prevCN').value, false, true);
-
-    $('tagUS').className = 'tag ' + TAG_CLS[stUS];
-    $('tagUS').textContent = ACCT_NAME[stUS] + (pUS > 83 && !$('erpUS').checked ? ' (ERP缓冲)' : '');
-    $('tagHK').className = 'tag ' + TAG_CLS[stHK];
-    $('tagHK').textContent = ACCT_NAME[stHK];
-    $('tagCN').className = 'tag ' + TAG_CLS[stCN];
-    $('tagCN').textContent = ACCT_NAME[stCN];
-
-    var wSum = wUS + wHK + wCN;
-    var nwUS = wUS / wSum, nwHK = wHK / wSum, nwCN = wCN / wSum;
-    var wE = nwUS * ACCT_W[stUS][0] + nwHK * ACCT_W[stHK][0] + nwCN * ACCT_W[stCN][0];
-    var wB = nwUS * ACCT_W[stUS][1] + nwHK * ACCT_W[stHK][1] + nwCN * ACCT_W[stCN][1];
+    var wE = 0, wB = 0;
+    sharedState.mkts = {};
+    MKT_ORDER.forEach(function (m) {
+      var r = mktRaw[m.key];
+      var nw = r.w / wSum;
+      var qE = T * nw * ACCT_W[r.st][0];
+      var qB = T * nw * ACCT_W[r.st][1];
+      wE += nw * ACCT_W[r.st][0];
+      wB += nw * ACCT_W[r.st][1];
+      sharedState.mkts[m.key] = {
+        key: m.key, name: r.shortName, fullName: r.name,
+        nw: nw, wPct: r.w, pct: r.pct, st: r.st,
+        qEtf: qE, qBond: qB,
+        curEtf: r.curEtf, curBond: r.curBond,
+        dEtf: qE - r.curEtf, dBond: qB - r.curBond
+      };
+    });
 
     sharedState.T = T;
     sharedState.wEtf = wE; sharedState.wBond = wB;
@@ -968,17 +1044,12 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     sharedState.curEtf = cur[0]; sharedState.curBond = cur[1];
     sharedState.dEtf = sharedState.qEtf - cur[0];
     sharedState.dBond = sharedState.qBond - cur[1];
-    sharedState.mkts = {
-      US: { name: '美股', nw: nwUS, pct: isFinite(pUS) ? pUS : 50, st: stUS },
-      HK: { name: '港股', nw: nwHK, pct: isFinite(pHK) ? pHK : 50, st: stHK },
-      CN: { name: 'A股', nw: nwCN, pct: isFinite(pCN) ? pCN : 50, st: stCN }
-    };
 
     var tgtPctArr = [wE * 100, wB * 100];
     var curPctArr = curSum > 0 ? [cur[0] / curSum * 100, cur[1] / curSum * 100] : [0, 0];
     renderStateChart(tgtPctArr, curPctArr);
 
-    var wWarn = Math.abs(wSum - 100) > 0.1 ? '<div class="note" style="margin:0 0 8px">提示：三市场基准权重之和为 <b>' + fmt(wSum, 1) + '%</b>，系统已自动按比例归一化计算。</div>' : '';
+    var wWarn = Math.abs(wSum - 100) > 0.1 ? '<div class="note" style="margin:0 0 8px">提示：四市场基准权重之和为 <b>' + fmt(wSum, 1) + '%</b>，系统已自动按比例归一化计算。</div>' : '';
     var sumWarn = Math.abs(curSum - T) > T * 0.01 ? '<div class="note" style="margin:0 0 8px">提示：当前双账户实际持仓合计 <b>' + fmt(curSum, 0) + '</b> 元，与总资产 T（' + fmt(T, 0) + ' 元）存在差额。</div>' : '';
 
     var eqTgtPct = wE * 100;
@@ -987,35 +1058,58 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
       ? '低估态条件底线：剩余低风险 <b>' + fmt(sharedState.qBond, 0) + '</b> 元须 <b>100%</b> 配短久期/货币类'
       : '常态/高估底线：短久期/货币类 ≥ <b>' + fmt(T * 0.20, 0) + '</b> 元（20% T）';
 
+    var stSummary = MKT_ORDER.map(function (m) {
+      var mk = sharedState.mkts[m.key];
+      return mk.name + ' <b>' + ACCT_NAME[mk.st] + '</b>';
+    }).join(' / ');
+
     var html = wWarn + sumWarn;
-    html += '<div class="ok" style="margin:0 0 10px">多市场状态：美股 <b>' + ACCT_NAME[stUS] + '</b> / 港股 <b>' + ACCT_NAME[stHK] + '</b> / A股 <b>' + ACCT_NAME[stCN] + '</b>　｜　全组合宽基目标 <b>' + fmt(eqTgtPct, 1) + '%</b>　｜　弹药池可释放上限 <b>' + fmt(freeAmmo, 0) + '</b> 元</div>';
+    html += '<div class="ok" style="margin:0 0 10px">状态：' + stSummary + ' ｜ 中风险目标 <b>' + fmt(eqTgtPct, 1) + '%</b> ｜ 可用弹药 <b>' + fmt(freeAmmo, 0) + '</b> 元</div>';
+
+    function makeActText(isEtf, delta, curAmt) {
+      if (isEtf) {
+        if (delta > 0.5) return '转 2.2 分批买 <b>+' + fmt(delta, 0) + '</b> 元';
+        if (delta < -0.5) {
+          var rp = curAmt > 0 ? (Math.abs(delta) / curAmt * 100) : 0;
+          var cp = Math.min(50, rp);
+          return '4.2 挂卖 <b>' + fmt(cp, 1) + '%</b>' + (rp > 50 ? '（保50%底仓）' : '');
+        }
+        return '已对齐';
+      } else {
+        if (delta < -0.5) return '释放弹药 <b>' + fmt(delta, 0) + '</b> 元';
+        if (delta > 0.5) return '回笼/补足 <b>+' + fmt(delta, 0) + '</b> 元';
+        return '维持';
+      }
+    }
 
     var rawSellPct = (cur[0] > 0 && sharedState.dEtf < 0) ? (Math.abs(sharedState.dEtf) / cur[0] * 100) : 0;
     var capSellPct = Math.min(50, rawSellPct);
-    var etfActCell = sharedState.dEtf > 0
-      ? '转 2.2 拆解后按 <b>4.1 买入条件单</b>分档买 <b>+' + fmt(sharedState.dEtf, 0) + '</b> 元'
-      : (sharedState.dEtf < 0
-        ? '按 <b>4.2 卖出条件单</b>挂卖 <b>' + fmt(capSellPct, 1) + '%</b>' + (rawSellPct > 50 ? '（核心宽基保 50% 底仓，行业 ETF 可优先让路）' : '')
-        : '已对齐目标（正常态市场按 R4 定投）');
-    var bondActCell = sharedState.dBond < 0
-      ? '随 4.1 买入成交逐步释放弹药 <b>' + fmt(sharedState.dBond, 0) + '</b> 元'
-      : (sharedState.dBond > 0 ? '承接 4.2 卖出回收资金 <b>+' + fmt(sharedState.dBond, 0) + '</b> 元' : '维持弹药池');
 
-    html += '<div class="table-wrap"><table><thead><tr><th>账户</th><th class="num">加权目标</th><th class="num">目标金额(元)</th><th class="num">当前实际(元)</th><th class="num">总需调整(元)</th><th class="num">条件单执行方式</th></tr></thead><tbody>';
-    html += '<tr><td><b>中风险（宽基ETF）</b></td><td class="num"><b>' + fmt(wE * 100, 1) + '%</b></td><td class="num"><b>' + fmt(sharedState.qEtf, 0) + '</b></td><td class="num">' + fmt(cur[0], 0) + '</td><td class="num">' + (sharedState.dEtf > 0 ? '+' : '') + fmt(sharedState.dEtf, 0) + '</td><td class="num">' + etfActCell + '</td></tr>';
-    html += '<tr><td><b>低风险（债基ETF）</b></td><td class="num">' + fmt(wB * 100, 1) + '%</td><td class="num"><b>' + fmt(sharedState.qBond, 0) + '</b></td><td class="num">' + fmt(cur[1], 0) + '</td><td class="num">' + (sharedState.dBond > 0 ? '+' : '') + fmt(sharedState.dBond, 0) + '</td><td class="num">' + bondActCell + '</td></tr>';
+    html += '<div class="table-wrap"><table><thead><tr><th>市场 / 账户</th><th class="num">目标占比</th><th class="num">目标金额</th><th class="num">实际金额</th><th class="num">调整金额</th><th class="num">执行方式</th></tr></thead><tbody>';
+    html += '<tr class="row-grp"><td colspan="6">全组合汇总（总资产 T = ' + fmt(T, 0) + ' 元）</td></tr>';
+    html += '<tr class="row-tot"><td><b>中风险（宽基ETF）</b></td><td class="num"><b>' + fmt(wE * 100, 1) + '%</b></td><td class="num"><b>' + fmt(sharedState.qEtf, 0) + '</b></td><td class="num"><b>' + fmt(cur[0], 0) + '</b></td><td class="num"><b>' + (sharedState.dEtf > 0 ? '+' : '') + fmt(sharedState.dEtf, 0) + '</b></td><td class="num">' + makeActText(true, sharedState.dEtf, cur[0]) + '</td></tr>';
+    html += '<tr class="row-tot"><td><b>低风险（债基ETF）</b></td><td class="num"><b>' + fmt(wB * 100, 1) + '%</b></td><td class="num"><b>' + fmt(sharedState.qBond, 0) + '</b></td><td class="num"><b>' + fmt(cur[1], 0) + '</b></td><td class="num"><b>' + (sharedState.dBond > 0 ? '+' : '') + fmt(sharedState.dBond, 0) + '</b></td><td class="num">' + makeActText(false, sharedState.dBond, cur[1]) + '</td></tr>';
+
+    MKT_ORDER.forEach(function (m) {
+      var mk = sharedState.mkts[m.key];
+      var mTotCur = mk.curEtf + mk.curBond;
+      var mTotQ = mk.qEtf + mk.qBond;
+      html += '<tr class="row-grp"><td colspan="6">' + mk.fullName + '（权重 ' + fmt(mk.nw * 100, 1) + '% · ' + ACCT_NAME[mk.st] + ' · 目标 ' + fmt(mTotQ, 0) + ' / 实际 ' + fmt(mTotCur, 0) + ' 元）</td></tr>';
+      html += '<tr><td>├─ 中风险（宽基ETF）</td><td class="num">' + fmt(mk.qEtf / T * 100, 1) + '%</td><td class="num"><b>' + fmt(mk.qEtf, 0) + '</b></td><td class="num">' + fmt(mk.curEtf, 0) + '</td><td class="num">' + (mk.dEtf > 0 ? '+' : '') + fmt(mk.dEtf, 0) + '</td><td class="num">' + makeActText(true, mk.dEtf, mk.curEtf) + '</td></tr>';
+      html += '<tr><td>└─ 低风险（债基ETF）</td><td class="num">' + fmt(mk.qBond / T * 100, 1) + '%</td><td class="num"><b>' + fmt(mk.qBond, 0) + '</b></td><td class="num">' + fmt(mk.curBond, 0) + '</td><td class="num">' + (mk.dBond > 0 ? '+' : '') + fmt(mk.dBond, 0) + '</td><td class="num">' + makeActText(false, mk.dBond, mk.curBond) + '</td></tr>';
+    });
     html += '</tbody></table></div>';
 
     var hardRisk = (curSum > 0 && (cur[0] / curSum > 0.90 || cur[1] / curSum < 0.10));
     var stepNote = '';
-    if (hardRisk) stepNote += '<span class="tag t-fatal">触发硬风控</span> 当前宽基 ETF &gt;90% 或低风险 &lt;10%，须立即纠偏。　';
+    if (hardRisk) stepNote += '<span class="tag t-fatal">触发硬风控</span> 当前中风险（宽基ETF）&gt;90% 或低风险 &lt;10%，须立即纠偏。　';
     if (sharedState.dEtf < 0) {
       var syncSellPct = Math.max(5, Math.min(50, Math.round(capSellPct)));
-      stepNote += '<span class="tag t-major">高估减仓</span> 本轮宽基总需减仓 <b>' + fmt(Math.abs(sharedState.dEtf), 0) + '</b> 元（核心宽基守 ≥50% 底仓）。 <button type="button" id="btnSyncSellT" class="teal-btn" style="padding:3px 10px;font-size:12px;margin-left:4px" data-pct="' + syncSellPct + '">同步 ' + syncSellPct + '% 至 4.2</button>';
+      stepNote += '<span class="tag t-major">高估减仓</span> 全组合中风险总需减仓 <b>' + fmt(Math.abs(sharedState.dEtf), 0) + '</b> 元（核心宽基守 ≥50% 底仓）。 <button type="button" id="btnSyncSellT" class="teal-btn" style="padding:3px 10px;font-size:12px;margin-left:4px" data-pct="' + syncSellPct + '">同步 ' + syncSellPct + '% 至 4.2</button>';
     } else if (sharedState.dEtf > 0) {
-      stepNote += '<span class="tag t-blue">分批买入</span> 本轮宽基总需买入 <b>+' + fmt(sharedState.dEtf, 0) + '</b> 元，已同步至下方 2.2。';
+      stepNote += '<span class="tag t-blue">分批买入</span> 全组合中风险总需买入 <b>+' + fmt(sharedState.dEtf, 0) + '</b> 元，已同步至下方 2.2（可切换各市场子池独立算 B）。';
     } else {
-      stepNote += '当前双账户与多市场汇总目标一致。';
+      stepNote += '当前全组合双账户与多市场汇总目标一致。';
     }
     html += '<p style="font-size:13px;color:var(--mut);margin:8px 0 0">' + stepNote + '　' + shortDurFloor + '。</p>';
     $('acctOut').innerHTML = html;
@@ -1040,23 +1134,28 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 
   $('btnSyncCur').addEventListener('click', function () {
     var T = val('acctT');
-    if (isFinite(T) && T > 0) {
-      $('curEtf').value = Math.round(T * 0.70);
-      $('curBond').value = Math.round(T * 0.30);
-      acctCalc();
-      saveState();
-      showToast('已按正常态（70% 中风险 / 30% 低风险）填充当前持仓');
-    }
+    if (!isFinite(T) || T <= 0) return;
+    var ws = MKT_ORDER.map(function (m) { var w = val('w' + m.key); return isFinite(w) && w >= 0 ? w : 0; });
+    var wSum = sumArr(ws);
+    if (wSum <= 0) return;
+    MKT_ORDER.forEach(function (m, idx) {
+      var nw = ws[idx] / wSum;
+      $('curEtf' + m.key).value = Math.round(T * nw * 0.70);
+      $('curBond' + m.key).value = Math.round(T * nw * 0.30);
+    });
+    acctCalc();
+    saveState();
+    showToast('已按各市场权重与正常态（70% 中风险 / 30% 低风险）填充四市场持仓');
   });
 
   $('btnRollMonth').addEventListener('click', function () {
     if (!sharedState.mkts || !sharedState.mkts.US) return;
-    $('prevUS').value = sharedState.mkts.US.st;
-    $('prevHK').value = sharedState.mkts.HK.st;
-    $('prevCN').value = sharedState.mkts.CN.st;
+    MKT_ORDER.forEach(function (m) {
+      if (sharedState.mkts[m.key]) $('prev' + m.key).value = sharedState.mkts[m.key].st;
+    });
     acctCalc();
     saveState();
-    showToast('月末结转完成：三地当前有效状态已设为下月“上月基准”');
+    showToast('月末结转完成：四市场当前有效状态已设为下月“上月基准”');
   });
 
   // 2.2 四级资金链路试算器（纯 ETF 版）
@@ -1064,12 +1163,12 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     var prof = getActiveProfile();
     var btn = $('btnLockB');
     if (prof.lockedB !== null && isFinite(prof.lockedB)) {
-      btn.textContent = '已锁定 B=' + fmt(prof.lockedB, 0) + ' (点此解锁)';
+      btn.textContent = '已锁定 B=' + fmt(prof.lockedB, 0) + ' (解锁)';
       btn.style.borderColor = 'var(--amber)';
       btn.style.color = 'var(--amber)';
       btn.style.background = 'var(--amber-l)';
     } else {
-      btn.textContent = '锁定快照 B';
+      btn.textContent = '锁定 B';
       btn.style.borderColor = 'var(--line)';
       btn.style.color = 'var(--ink)';
       btn.style.background = '#fff';
@@ -1086,7 +1185,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     var hasCurHold = curHoldRaw !== '';
     var curHold = hasCurHold ? parseFloat(curHoldRaw) : 0;
 
-    $('chainSyncBar').innerHTML = '当前标的：<b>' + prof.name + '</b> ｜ 总资产 T = <b>' + fmt(T, 0) + '</b> 元 ｜ 中风险（宽基ETF）总需调整 ΔQ = <b>' + (sharedState.dEtf > 0 ? '+' : '') + fmt(sharedState.dEtf, 0) + '</b> 元' + (prof.lockedB !== null ? ' ｜ <span class="tag t-major">快照锁定 B = ' + fmt(prof.lockedB, 0) + '</span>' : '');
+    $('chainSyncBar').innerHTML = '标的：<b>' + prof.name + '</b> ｜ T = <b>' + fmt(T, 0) + '</b> 元 ｜ 中风险 ΔQ = <b>' + (sharedState.dEtf > 0 ? '+' : '') + fmt(sharedState.dEtf, 0) + '</b> 元' + (prof.lockedB !== null ? ' ｜ <span class="tag t-major">已锁定 B=' + fmt(prof.lockedB, 0) + '</span>' : '');
 
     if (!isFinite(weightPct) || weightPct < 0 || weightPct > 100 || !isFinite(mainPct) || mainPct < 50 || mainPct > 100 || (hasCurHold && (!isFinite(curHold) || curHold < 0))) {
       showErr('chainOut', '请输入有效参数：新增权重 0–100%，主剧本占比 50–100%，已持有金额为非负数。');
@@ -1101,10 +1200,10 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     var Q, curAcct, deltaQ, scopeDesc = '全组合汇总';
     if (scope !== 'portfolio' && sharedState.mkts && sharedState.mkts[scope]) {
       var mk = sharedState.mkts[scope];
-      Q = T * mk.nw * ACCT_W[mk.st][0];
-      curAcct = sharedState.curEtf * mk.nw;
-      deltaQ = Q - curAcct;
-      scopeDesc = mk.name + '子池（' + ACCT_NAME[mk.st] + '，按权重 ' + fmt(mk.nw * 100, 0) + '% 分摊估算现值）';
+      Q = mk.qEtf;
+      curAcct = mk.curEtf;
+      deltaQ = mk.dEtf;
+      scopeDesc = mk.fullName + '子池（' + ACCT_NAME[mk.st] + '）';
     } else {
       Q = sharedState.qEtf;
       curAcct = sharedState.curEtf;
@@ -1127,7 +1226,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     sharedState.lastMainPct = mainPct;
 
     $('cStep1').textContent = fmt(T, 0) + ' 元';
-    $('cStep1Sub').textContent = '人民币统一口径';
+    $('cStep1Sub').textContent = '人民币口径';
     $('cStep2').textContent = (deltaQ > 0 ? '+' : '') + fmt(deltaQ, 0) + ' 元';
     $('cStep2Sub').textContent = '目标 ' + fmt(Q, 0) + ' − 实际 ' + fmt(curAcct, 0);
     $('cStep3').textContent = fmt(B, 0) + ' 元';
@@ -1147,7 +1246,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     if (!hasCurHold) {
       html += '<div class="danger" style="margin:0 0 10px"><b>防超限提示：</b>未填写该标的当前已持有金额，系统已保守估算为 <b>' + fmt(effCurHold, 0) + '</b> 元。若为全新建仓请明确填入 <b>0</b>。</div>';
     }
-    html += '<div class="table-wrap"><table><thead><tr><th>计算环节</th><th class="num">金额 (元)</th><th class="num">占总资产 T</th><th>规则依据与说明</th></tr></thead><tbody>';
+    html += '<div class="table-wrap"><table><thead><tr><th>环节</th><th class="num">金额 (元)</th><th class="num">占 T</th><th>说明</th></tr></thead><tbody>';
     html += '<tr><td>中风险（宽基ETF）目标 Q / 当前实际</td><td class="num">' + fmt(Q, 0) + ' / ' + fmt(curAcct, 0) + '</td><td class="num">' + fmt(Q / T * 100, 1) + '% / ' + fmt(curAcct / T * 100, 1) + '%</td><td>' + scopeDesc + '</td></tr>';
     html += '<tr><td><b>中风险（宽基ETF）总需调整 ΔQ</b></td><td class="num"><b>' + (deltaQ > 0 ? '+' : '') + fmt(deltaQ, 0) + '</b></td><td class="num">' + (deltaQ > 0 ? '+' : '') + fmt(deltaQ / T * 100, 2) + '%</td><td>仅当 ΔQ &gt; 0 时存在新增买入额</td></tr>';
     html += '<tr><td>R3 分层上限剩余空间（扣已持有 ' + fmt(effCurHold, 0) + '）</td><td class="num">' + fmt(capRoom, 0) + '</td><td class="num">' + fmt(capRoom / T * 100, 2) + '%</td><td>' + capDesc + '（总上限 ' + fmt(totalCap, 0) + ' 元）</td></tr>';
@@ -1264,7 +1363,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
       showErr('dcaOut', '请输入有效的本月新增可投现金流（非负数）。');
       return;
     }
-    var keys = ['US', 'HK', 'CN'];
+    var keys = ['US', 'CN', 'HK', 'OT'];
     var normalList = [], pausedList = [], wNormSum = 0;
     keys.forEach(function (k) {
       var mk = sharedState.mkts && sharedState.mkts[k];
@@ -1281,7 +1380,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
       $('dcaOut').innerHTML = '<div class="note" style="margin:0">当前无处于正常态的市场（' + pausedList.join('；') + '），本月暂停 R4 正常态定投，新增现金流先归集入低风险弹药池。</div>';
       return;
     }
-    var html = '<div class="table-wrap" style="margin:0"><table><thead><tr><th>正常态市场</th><th class="num">10年分位</th><th class="num">定投系数</th><th class="num">基准分配(元)</th><th class="num">系数折算后建议定投(元)</th></tr></thead><tbody>';
+    var html = '<div class="table-wrap" style="margin:0"><table><thead><tr><th>市场</th><th class="num">10年分位</th><th class="num">系数</th><th class="num">基准额(元)</th><th class="num">建议定投(元)</th></tr></thead><tbody>';
     var totDca = 0;
     normalList.forEach(function (item) {
       var baseAmt = cash * (item.nw / wNormSum);
@@ -1310,16 +1409,16 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
   function syncBuyLabels(skipCalc) {
     var m = $('buyMetric').value;
     if (m === 'PE') {
-      $('lblBuyV1').textContent = 'PE₂₀（20%分位）';
-      $('lblBuyV2').textContent = 'PE₀（0%极值最小）';
+      $('lblBuyV1').textContent = 'PE₂₀ (20%分位)';
+      $('lblBuyV2').textContent = 'PE₀ (极值)';
       if (!skipCalc && val('buyV1') <= val('buyV2')) { $('buyV1').value = '22.11'; $('buyV2').value = '15.69'; }
     } else if (m === 'PB') {
-      $('lblBuyV1').textContent = 'PB₂₀（20%分位）';
-      $('lblBuyV2').textContent = 'PB₀（0%极值最小）';
+      $('lblBuyV1').textContent = 'PB₂₀ (20%分位)';
+      $('lblBuyV2').textContent = 'PB₀ (极值)';
       if (!skipCalc && val('buyV1') <= val('buyV2')) { $('buyV1').value = '1.35'; $('buyV2').value = '0.95'; }
     } else {
-      $('lblBuyV1').textContent = '起始税后股息率 DY (%)';
-      $('lblBuyV2').textContent = '历史最高税后股息率 DY_max (%)';
+      $('lblBuyV1').textContent = '起始股息率 DY (%)';
+      $('lblBuyV2').textContent = '最高股息率 DY_max (%)';
       if (!skipCalc && val('buyV1') >= val('buyV2')) { $('buyV1').value = '4.50'; $('buyV2').value = '6.50'; }
     }
     if (!skipCalc) buyCalc(false);
@@ -1378,7 +1477,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     }
     html += '<div class="ok" style="margin:0 0 8px"><b>主剧本总跌幅 D_tot = ' + fmt(Dtot, 2) + '%</b>　｜　档差 d = <b>' + fmt(d, 2) + '%</b>（' + N + ' 档）　｜　主剧本 <b>' + fmt(bMain, 0) + '</b> 元 + 尾部预留 <b>' + fmt(bTail, 0) + '</b> 元' + stressTxt + '</div>';
     html += '<div class="note" style="margin:0 0 10px">' + VIXACT[vix] + termTxt + '</div>';
-    html += '<div class="table-wrap"><table id="buyOrderTable"><thead><tr><th style="width:54px;text-align:center">已成交</th><th>档位</th><th class="num">相对 P 跌幅</th><th class="num">渐进对应 ' + m + '</th><th class="num">挂单触发价</th><th class="num">取整手数</th><th class="num">实际投入(元)</th><th class="num">实际佣金占比</th><th class="num">累计实际(元)</th></tr></thead><tbody>';
+    html += '<div class="table-wrap"><table id="buyOrderTable"><thead><tr><th style="width:48px;text-align:center">已成</th><th>档位</th><th class="num">跌幅</th><th class="num">对应 ' + m + '</th><th class="num">触发价</th><th class="num">份数</th><th class="num">金额(元)</th><th class="num">佣金率</th><th class="num">累计(元)</th></tr></thead><tbody>';
 
     var cumAct = 0, totSh = 0, feeWarn = false;
     var filledAmt = 0, filledSh = 0, filledCnt = 0, remainAmt = 0;
@@ -1509,16 +1608,16 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
   function syncSellLabels(skipCalc) {
     var m = $('sellMetric').value;
     if (m === 'PE') {
-      $('lblSellV1').textContent = 'PE₈₀（80%分位）';
-      $('lblSellV2').textContent = 'PE₁₀₀（100%极值最大）';
+      $('lblSellV1').textContent = 'PE₈₀ (80%分位)';
+      $('lblSellV2').textContent = 'PE₁₀₀ (极值)';
       if (!skipCalc && val('sellV2') <= val('sellV1')) { $('sellV1').value = '30.00'; $('sellV2').value = '42.00'; }
     } else if (m === 'PB') {
-      $('lblSellV1').textContent = 'PB₈₀（80%分位）';
-      $('lblSellV2').textContent = 'PB₁₀₀（100%极值最大）';
+      $('lblSellV1').textContent = 'PB₈₀ (80%分位)';
+      $('lblSellV2').textContent = 'PB₁₀₀ (极值)';
       if (!skipCalc && val('sellV2') <= val('sellV1')) { $('sellV1').value = '2.20'; $('sellV2').value = '3.10'; }
     } else {
-      $('lblSellV1').textContent = '起始税后股息率 DY (%)';
-      $('lblSellV2').textContent = '历史最低税后股息率 DY_min (%)';
+      $('lblSellV1').textContent = '起始股息率 DY (%)';
+      $('lblSellV2').textContent = '最低股息率 DY_min (%)';
       if (!skipCalc && val('sellV2') >= val('sellV1')) { $('sellV1').value = '3.20'; $('sellV2').value = '2.10'; }
     }
     if (!skipCalc) sellCalc();
@@ -1561,7 +1660,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 
     var html = '<div class="ok" style="margin:0 0 8px"><b>可能涨幅 U = ' + fmt(U, 2) + '%</b>　｜　档差 d = <b>' + fmt(d, 2) + '%</b>（' + N + ' 档）　｜　计划可卖 <b>' + fmt(tradable, 0) + '</b> 份（' + (isCore ? '核心宽基保 ≥50% 底仓' : '行业/主题 ETF 让路模式') + '）</div>';
     html += '<div class="note" style="margin:0 0 10px">' + vixNote + '</div>';
-    html += '<div class="table-wrap"><table><thead><tr><th>档位</th><th class="num">累计涨幅</th><th class="num">对应 ' + m + '</th><th class="num">卖出触发价</th><th class="num">取整卖出份数</th><th class="num">实际回收(元)</th><th class="num">实际佣金占比</th><th class="num">累计占原持仓</th></tr></thead><tbody>';
+    html += '<div class="table-wrap"><table><thead><tr><th>档位</th><th class="num">涨幅</th><th class="num">对应 ' + m + '</th><th class="num">触发价</th><th class="num">份数</th><th class="num">回收(元)</th><th class="num">佣金率</th><th class="num">累计占比</th></tr></thead><tbody>';
 
     var cumSh = 0, income = 0, feeWarn = false;
     var sLabels = [], sPrices = [], sAmounts = [];
@@ -1668,8 +1767,8 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
   var ioMode = 'export';
   $('btnExportJson').addEventListener('click', function () {
     ioMode = 'export';
-    $('ioModalTitle').textContent = '导出纯 ETF 体系快照（JSON）';
-    $('ioModalDesc').textContent = '包含三地市场状态、全部 ETF 档案、各档成交勾选与盘前清单。';
+    $('ioModalTitle').textContent = '导出快照（JSON）';
+    $('ioModalDesc').textContent = '包含四市场独立持仓与状态、全部 ETF 档案、各档成交勾选与盘前清单。';
     $('ioTextarea').value = JSON.stringify(collectSnapshot(), null, 2);
     $('btnIoAction').textContent = '复制到剪贴板';
     $('ioModal').classList.add('open');
@@ -1677,7 +1776,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 
   $('btnImportJson').addEventListener('click', function () {
     ioMode = 'import';
-    $('ioModalTitle').textContent = '导入纯 ETF 体系快照（JSON）';
+    $('ioModalTitle').textContent = '导入快照（JSON）';
     $('ioModalDesc').textContent = '粘贴先前导出的 v3.1 JSON 快照文本，点击“确认导入”即可恢复。';
     $('ioTextarea').value = '';
     $('btnIoAction').textContent = '确认导入';
@@ -1745,7 +1844,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
     });
   }
 
-  bindAndPersist(['acctT', 'curEtf', 'curBond', 'autoSumT', 'wUS', 'pctUS', 'prevUS', 'erpUS', 'wHK', 'pctHK', 'prevHK', 'wCN', 'pctCN', 'prevCN'], acctCalc);
+  bindAndPersist(['acctT', 'curEtf', 'curBond', 'autoSumT', 'wUS', 'pctUS', 'prevUS', 'erpUS', 'curEtfUS', 'curBondUS', 'wCN', 'pctCN', 'prevCN', 'curEtfCN', 'curBondCN', 'wHK', 'pctHK', 'prevHK', 'curEtfHK', 'curBondHK', 'wOT', 'pctOT', 'prevOT', 'curEtfOT', 'curBondOT'], acctCalc);
   bindAndPersist(['chainScope', 'chainType', 'chainWeight', 'chainCurHold', 'chainMainPct'], chainCalc);
   bindAndPersist(['maB', 'maMainPct', 'maLeftUsed', 'maCurPct', 'maHighWater', 'ma1', 'ma2', 'ma3', 'ma4'], maCalc);
   $('btnDca').addEventListener('click', function () { dcaCalc(); saveState(); });
